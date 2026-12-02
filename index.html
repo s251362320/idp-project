@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIO-SCANNER 4.0 // Projek IDP Sistem Hidroponik</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: radial-gradient(circle at top, #0c2017 0%, #050e0a 75%, #020805 100%);
+            color: #e0f2fe;
+            font-family: 'Rajdhani', sans-serif;
+            line-height: 1.6;
+            padding: 30px 15px;
+        }
+        .container { max-width: 820px; margin: auto; }
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(15, 32, 24, 0.8);
+            border: 1px solid rgba(0, 255, 136, 0.35);
+            border-radius: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.1);
+        }
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00ff88;
+            font-size: 28px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(0, 229, 255, 0.15);
+            border: 1px solid #00e5ff;
+            color: #00e5ff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+        .section {
+            background: rgba(15, 32, 24, 0.7);
+            border: 1px solid rgba(0, 255, 136, 0.25);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00e5ff;
+            font-size: 16px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+            padding-bottom: 6px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 14px;
+        }
+        .feature-card {
+            background: rgba(5, 14, 10, 0.85);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+        }
+        .feature-card h3 {
+            color: #00ff88;
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+        .feature-card p { font-size: 14px; color: #b8c9c1; }
+        pre {
+            background: #030906;
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 8px;
+            padding: 14px;
+            color: #00ff88;
+            font-family: monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            margin-top: 8px;
+        }
+        .tech-tags span {
+            display: inline-block;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            color: #00ff88;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin: 4px 4px 0 0;
+        }
+        .btn-repo {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #00e5ff 0%, #00ff88 100%);
+            color: #050e0a;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+        footer {
+            text-align: center;
+            font-size: 13px;
+            color: #8da399;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="badge">INTEGRATED DESIGN PROJECT (IDP)</div>
+            <h1>🌿 BIO-SCANNER 4.0</h1>
+            <p style="color:#b8c9c1; font-size:16px;">Sistem Pemantauan Pertumbuhan Tanaman Hidroponik Luar Talian Menggunakan Penglihatan Komputer (YOLOv8 & OpenCV)</p>
+            <a href="https://github.com/s251362320/idp-project" class="btn-repo" target="_blank">LIHAT KOD SUMBER DI GITHUB</a>
+        </header>
+
+        <div class="section">
+            <h2>📌 RINGKASAN PROJEK</h2>
+            <p style="font-size:15px; color:#d4e6de;">
+                Sistem ini dibangunkan untuk memudahkan pemantauan tumbesaran tanaman hidroponik secara harian tanpa sambungan internet. Pengguna hanya perlu memuat naik satu gambar rak hidroponik dan melakar kotak pilihan pada 1 hingga 6 pokok serentak untuk mengukur ketinggian (cm), menentukan peringkat tumbesaran, serta merekodkan graf perkembangan harian secara automatik.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>⚙️ CIRI-CIRI UTAMA SISTEM</h2>
+            <div class="grid">
+                <div class="feature-card">
+                    <h3>🌱 Multi-Box Manual Crop</h3>
+                    <p>Memotong dan menganalisis sehingga 6 pokok hidroponik serentak daripada satu tangkapan gambar rak.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🤖 Enjin YOLOv8 & OpenCV</h3>
+                    <p>Mengesan tinggi objek tanaman secara tempatan (offline) dengan penentukuran nisbah skala dinamik.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📁 Arkib Folder Tersusun</h3>
+                    <p>Menyimpan imej potongan secara automatik mengikut struktur folder pokok dan hari (<code>Nama_Pokok/Day_X/</code>).</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📈 Visualisasi Carta Harian</h3>
+                    <p>Memaparkan graf garis masa ketinggian, perbandingan antara pokok, dan taburan peringkat kematangan.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🛠️ TEKNOLOGI YANG DIGUNAKAN</h2>
+            <div class="tech-tags">
+                <span>Python 3</span>
+                <span>Flask Web Framework</span>
+                <span>Ultralytics YOLOv8</span>
+                <span>OpenCV (cv2)</span>
+                <span>SQLite Database</span>
+                <span>HTML5 / CSS3 / Chart.js</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🚀 CARA MENJALANKAN APLIKASI (LOCALHOST)</h2>
+            <p style="font-size:14px; color:#b8c9c1;">Oleh kerana aplikasi ini menggunakan pelayan Python dan model AI tempatan, jalankan arahan berikut pada komputer anda:</p>
+            <pre>git clone https://github.com/s251362320/idp-project.git
+cd idp-project
+pip install flask opencv-python ultralytics numpy werkzeug
+python app.py</pre>
+            <p style="font-size:13px; color:#00e5ff; margin-top:8px;">Kemudian buka pelayar web dan layari: <strong>http://127.0.0.1:5000</strong></p>
+        </div>
+
+        <footer>
+            Dibangunkan untuk Subjek Integrated Design Project (IDP) • 2026
+        </footer>
+    </div>
+</body>
+</html>
