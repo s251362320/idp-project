@@ -14,6 +14,7 @@ app = Flask(__name__)
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 app.config['UPLOAD_FOLDER'] = os.path.join(BASE_DIR, 'uploads')
 app.secret_key = 'kunci_rahsia_bio_scanner_futuristik_2026'
+PORT = 3000
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
 # ----------------- KONFIGURASI THINGSPEAK (ESP32) -----------------
@@ -1124,4 +1125,5 @@ def upload_image():
     })
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    active_port = int(os.environ.get('PORT', PORT))
+    app.run(host='0.0.0.0', port=active_port, debug=True)
